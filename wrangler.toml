@@ -1,0 +1,24 @@
+name = "vps-probe"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+# 仪表盘是否允许免密码只读查看（true = 公开状态页，删除服务器仍需密码）
+[vars]
+PUBLIC_VIEW = "false"
+# 是否在面板上显示服务器 IP（仅登录后可见）。设为 "false" 则不记录也不显示
+SHOW_IP = "true"
+
+# 以文本方式打包 agent.sh / install.sh
+[[rules]]
+type = "Text"
+globs = ["**/*.sh"]
+fallthrough = true
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+# SQLite 后端的 Durable Object，免费计划可用
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]
